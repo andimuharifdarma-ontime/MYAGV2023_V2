@@ -1,0 +1,54 @@
+# Peta Graf Kuadran 2x2 Vertikal (Portrait) — Smart Screenhouse myAGV 2023
+# Versi Custom 12 Slot Ruas (termasuk 4 titik jalan tengah):
+#
+#   [10]──(S_T_L)──[11]──(S_T_R)──[12]   (y = 0.0 m)
+#     │              │              │
+#  (S_L_T) PETAK 1 (S_C_T) PETAK 2 (S_R_T)
+#     │              │              │
+#   [13]──(S_M_L)──[14]──(S_M_R)──[15]   (y = 4.0 m)
+#     │              │              │
+#  (S_L_B) PETAK 3 (S_C_B) PETAK 4 (S_R_B)
+#     │              │              │
+#   [16]──(S_B_L)──[17]──(S_B_R)──[18]   (y = 8.0 m)
+#
+# Keadaan awal sengaja KOSONG (aruco_placements: []).
+# Atur posisi kartu ArUco (ID 0, 1..4, opsional 20..23) langsung di Dashboard Editor (:8086)
+# lalu klik "Simpan & Sinkronkan ke Robot" — graf Dijkstra langsung terbangun otomatis!
+
+map_info:
+  orientation: "VERTICAL_PORTRAIT"
+  home_node: 0
+  default_start_heading: "NORTH"
+  turn_90_penalty: 1.5
+  uturn_180_penalty: 3.5
+
+base_intersections:
+  10: { label: "Sudut Kiri-Atas",   x: 0.0, y: 0.0 }
+  11: { label: "Simpang-T Atas",    x: 2.0, y: 0.0 }
+  12: { label: "Sudut Kanan-Atas",  x: 4.0, y: 0.0 }
+  13: { label: "Simpang-T Kiri",    x: 0.0, y: 4.0 }
+  14: { label: "Simpang-4 Pusat",   x: 2.0, y: 4.0 }
+  15: { label: "Simpang-T Kanan",   x: 4.0, y: 4.0 }
+  16: { label: "Sudut Kiri-Bawah",  x: 0.0, y: 8.0 }
+  17: { label: "Simpang-T Bawah",   x: 2.0, y: 8.0 }
+  18: { label: "Sudut Kanan-Bawah", x: 4.0, y: 8.0 }
+
+segments:
+  # 6 Ruas Horizontal (WEST -> EAST)
+  S_T_L: { a: 10, b: 11, dir_ab: "EAST",  dist: 2.0, label: "Atas-Kiri (10↔11)",    is_center: false }
+  S_T_R: { a: 11, b: 12, dir_ab: "EAST",  dist: 2.0, label: "Atas-Kanan (11↔12)",   is_center: false }
+  S_M_L: { a: 13, b: 14, dir_ab: "EAST",  dist: 2.0, label: "Tengah-Kiri (13↔14)",  is_center: true  }
+  S_M_R: { a: 14, b: 15, dir_ab: "EAST",  dist: 2.0, label: "Tengah-Kanan (14↔15)", is_center: true  }
+  S_B_L: { a: 16, b: 17, dir_ab: "EAST",  dist: 2.0, label: "Bawah-Kiri (16↔17)",   is_center: false }
+  S_B_R: { a: 17, b: 18, dir_ab: "EAST",  dist: 2.0, label: "Bawah-Kanan (17↔18)",  is_center: false }
+
+  # 6 Ruas Vertikal (NORTH -> SOUTH)
+  S_L_T: { a: 10, b: 13, dir_ab: "SOUTH", dist: 4.0, label: "Kiri-Atas (10↔13)",    is_center: false }
+  S_C_T: { a: 11, b: 14, dir_ab: "SOUTH", dist: 4.0, label: "Tengah-Atas (11↔14)",  is_center: true  }
+  S_R_T: { a: 12, b: 15, dir_ab: "SOUTH", dist: 4.0, label: "Kanan-Atas (12↔15)",   is_center: false }
+  S_L_B: { a: 13, b: 16, dir_ab: "SOUTH", dist: 4.0, label: "Kiri-Bawah (13↔16)",   is_center: false }
+  S_C_B: { a: 14, b: 17, dir_ab: "SOUTH", dist: 4.0, label: "Tengah-Bawah (14↔17)", is_center: true  }
+  S_R_B: { a: 15, b: 18, dir_ab: "SOUTH", dist: 4.0, label: "Kanan-Bawah (15↔18)",  is_center: false }
+
+# Daftar penempatan kartu ArUco (kosong secara default saat pertama dibuka)
+aruco_placements: []

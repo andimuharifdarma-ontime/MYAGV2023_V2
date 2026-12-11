@@ -1,0 +1,56 @@
+mission_fsm_node:
+  ros__parameters:
+    # Mode kontrol: "STANDALONE" (Tahap 1 / uji lapangan) atau "MQTT_CONTROLLED" (Tahap 2 Jetson)
+    control_mode: "STANDALONE"
+    loop_rate_hz: 20.0
+
+    # Kecepatan maju pelan & batas koreksi lembut (anti nyentak di bata)
+    vx_cruise: 0.045
+    vy_max: 0.05
+    wz_max: 0.18
+
+    # Kontrol utama mengikuti titik hijau (error_x) + bantuan pelurus miring aman (kp_tilt)
+    kp_vy: 0.08
+    kd_vy: 0.012
+    kp_wz: 0.20
+    kd_wz: 0.025
+    kp_tilt: 0.18
+
+    # Filter EMA ringan & deadband kecil
+    ema_alpha: 0.45
+    deadband_err_x: 0.025
+    deadband_theta: 0.04
+
+    # Proteksi keselamatan (Hard Constraint #6)
+    line_lost_timeout_sec: 1.5
+    enable_critical_deviation_stop: true
+
+    # Mode putar balik 180 deg pelan mengunci titik hijau
+    uturn_mode: "SPIN_180"
+
+    # Parameter belok & putar balik 180 deg (INTERSECTION_TURN)
+    turn_completion_mode: "LINE_REACQUIRE"
+    turn_offset_sec: 0.90
+    turn_blind_sec: 1.00
+    uturn_blind_sec: 2.20
+    turn_ramp_sec: 0.40
+    turn_lock_err_x: 0.14
+    turn_lock_frames: 3
+    pre_center_max_sec: 0.80
+    post_settle_max_sec: 0.50
+    settle_err_x: 0.10
+    bench_turn_90_sec: 1.50
+    bench_uturn_180_sec: 2.80
+    turn_wz_speed: 0.18
+    turn_reacquire_error_thresh: 0.25
+    turn_timeout_sec: 22.0
+
+    # Debouncing & cooldown per-ID ArUco
+    aruco_id_cooldown_sec: 3.0
+
+    # Parameter STOP_AND_INSPECT & Auto Return-to-Home (Point #2)
+    standalone_inspect_wait_sec: 0.0
+    default_inspect_timeout_sec: 60.0
+    auto_resume_on_timeout: false
+    return_home_after_mission: true
+    return_home_delay_sec: 3.0

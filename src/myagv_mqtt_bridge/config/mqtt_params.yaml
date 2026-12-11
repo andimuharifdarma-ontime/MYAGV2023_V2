@@ -1,0 +1,32 @@
+# Konfigurasi MQTT Bridge Fase 2 — myAGV 2023 Smart Screenhouse V.2.0
+# Seluruh parameter koneksi, topik, timeout, dan fail-safe dapat diubah tanpa edit kode.
+mqtt_bridge_node:
+  ros__parameters:
+    # Default Jetson Nano Ethernet statis (eth0): 192.168.50.1
+    # Saat uji tanpa Jetson (langsung ke broker laptop / BibitLive), ganti lewat parameter/launch arg.
+    broker_host: "192.168.50.1"
+    broker_port: 1883
+    client_id: "myagv_01_bridge"
+    robot_id: "myagv_01"
+    screenhouse_id: 1
+
+    # Prefix topik MQTT (default PRD Fase 2: "screenhouse/agv/myagv_01")
+    # Jika langsung terhubung ke Mosquitto BibitLive tanpa Jetson Gateway,
+    # bisa diubah menjadi "screenhouse/1/agv/myagv_01".
+    topic_prefix: "screenhouse/agv/myagv_01"
+
+    # Autentikasi opsional (kosongkan jika broker LAN lokal tanpa auth)
+    username: ""
+    password: ""
+    use_tls: false
+
+    # Keepalive, heartbeat & stabilitas reconnect (exponential backoff)
+    keepalive_sec: 10
+    heartbeat_interval_sec: 2.0
+    reconnect_min_sec: 1
+    reconnect_max_sec: 15
+
+    # Keamanan & fail-safe putus link Ethernet / broker
+    disconnect_timeout_sec: 5.0
+    disconnect_policy: "SAFE_STOP"   # "SAFE_STOP" atau "FINISH_TO_NEXT_STOP"
+    dedup_cache_size: 100

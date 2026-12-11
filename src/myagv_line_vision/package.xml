@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>myagv_line_vision</name>
+  <version>0.1.0</version>
+  <description>Lightweight C++ OpenCV 1-Line + ArUco DICT_4X4_50 vision node for myAGV 2023 on Raspberry Pi 4</description>
+  <maintainer email="myagv2023@screenhouse.local">myagv2023</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclcpp</depend>
+  <depend>myagv_interfaces</depend>
+  <depend>libopencv-dev</depend>
+
+  <test_depend>ament_cmake_gtest</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

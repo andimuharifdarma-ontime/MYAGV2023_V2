@@ -1,0 +1,26 @@
+motor_bridge_node:
+  ros__parameters:
+    # Hard Constraint #4: Port & protokol serial 6-byte myAGV 2023 (dilarang ubah tanpa verifikasi)
+    serial_port: "/dev/ttyAMA2"
+    baudrate: 115200
+    cmd_vel_topic: "/cmd_vel"
+    estop_topic: "/agv/estop_cmd"
+
+    # Hard Constraint #6: Safety Watchdog 500 ms -> kirim STOP (0,0,0) otomatis
+    watchdog_timeout_ms: 500
+    tx_rate_hz: 20
+
+    # Batas kecepatan aman lorong sempit tanpa sekat (PRD Bagian 7: vx_max <= 0.20 m/s)
+    vx_max: 0.20
+    vy_max: 0.20
+    wz_max: 0.80
+
+    # Skala protokol Elephant Robotics myAGV 2023 (128 = 0, +-100 per m/s atau rad/s)
+    linear_scale: 100.0
+    angular_scale: 100.0
+    invert_vx: false
+    invert_vy: false
+    invert_wz: false
+
+    # Set true hanya untuk uji simulasi tanpa menulis ke /dev/ttyAMA2
+    dry_run: false

@@ -1,0 +1,52 @@
+line_vision_node:
+  ros__parameters:
+    # WAJIB path permanen (udev symlink atau /dev/v4l/by-id/...). DILARANG angka indeks seperti "0".
+    # Terverifikasi di Pi 4 Fase 0: icSpring Web Camera (32e6:9221 -> /dev/video1)
+    camera_device_path: "/dev/v4l/by-id/usb-icSpring_Web_Camera_2024120914230143508-video-index0"
+    frame_width: 320
+    frame_height: 240
+    target_fps: 20
+    use_mjpg: true
+    publish_topic: "/agv/line_vision"
+
+    # Pilihan mode 1 warna garis: "DARK_GRAYSCALE" atau "HSV_SINGLE_COLOR"
+    line_mode: "DARK_GRAYSCALE"
+
+    line_roi_y_start: 0.45
+    line_roi_y_end: 0.95
+    # Dipersempit ke 0.20..0.80 agar pinggiran tanah gelap di luar jalur paving block tidak masuk mask
+    line_roi_x_start: 0.20
+    line_roi_x_end: 0.80
+
+    adaptive_block_size: 101
+    adaptive_c: 15.0
+    # Diturunkan dari 135 -> 105 agar bayangan celah antar-bata tidak dianggap lakban hitam
+    dark_max_gray: 105
+
+    hsv_h_min: 18
+    hsv_h_max: 38
+    hsv_s_min: 90
+    hsv_s_max: 255
+    hsv_v_min: 90
+    hsv_v_max: 255
+
+    morph_kernel_size: 5
+    min_line_area_px: 250
+    max_line_width_ratio: 0.55
+
+    # Anti false-trigger dari celah bata/persimpangan sesaat (8 frame ~0.53s pada 15 FPS)
+    critical_error_x_threshold: 0.82
+    critical_deviation_frames: 8
+
+    mask_aruco_from_line: true
+    aruco_mask_padding_ratio: 0.25
+    min_aruco_size_px: 24.0
+    aruco_debounce_frames: 2
+
+    id_mapping:
+      home_id: 0
+      plot_id_min: 1
+      plot_id_max: 4
+      intersection_id_min: 10
+      intersection_id_max: 18
+      hard_stop_id: 49
